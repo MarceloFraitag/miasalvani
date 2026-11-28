@@ -11,15 +11,13 @@
     <title>Mia Salvani | Cisnes de New York — Site Oficial</title>
 
     <link rel="icon" type="image/png" href="/static/images/icon-mia.png">
-    <link rel="stylesheet" href="/static/css/style.css?v=6.4.0">
-    <script src="/static/js/site.js?v=6.4.0" defer></script>
+    <link rel="stylesheet" href="/static/css/style.css?v=6.4.2">
+    <script src="/static/js/site.js?v=6.4.2" defer></script>
 </head>
 <body>
-    <!-- Acessibilidade -->
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
-    <!-- Easter egg do Gengar -->
     <button class="gengar-easter-egg" id="gengarEasterEgg" type="button" aria-label="Gengar da Mia">
         <img src="/static/images/gengar.png" alt="">
     </button>
@@ -38,9 +36,8 @@
             <span>MIA SALVANI</span>
         </a>
 
-        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu principal" aria-expanded="false" aria-controls="navLinks">
             <span></span><span></span><span></span>
-            <span class="sr-only">Abrir menu</span>
         </button>
 
         <div class="nav-links" id="navLinks">
@@ -55,8 +52,7 @@
         </div>
     </nav>
 
-    <main id="conteudo">
-        <!-- Hero -->
+    <main id="conteudo" tabindex="-1">
         <section class="hero" id="inicio">
             <div class="hero-noise" aria-hidden="true"></div>
             <div class="hero-content reveal">
@@ -72,15 +68,13 @@
 
             <div class="hero-portrait reveal">
                 <div class="portrait-frame">
-                    <img src="/static/images/foto-nova.png" alt="Mia Salvani" fetchpriority="high" decoding="async">
+                    <img src="/static/images/foto-nova.png" width="1080" height="1350" alt="Mia Salvani" fetchpriority="high" decoding="async">
                 </div>
-                <span class="portrait-label">MIA SALVANI</span>
             </div>
 
             <a class="scroll-hint" href="#universo" aria-label="Ir para a próxima seção">↓</a>
         </section>
 
-        <!-- Universo -->
         <section class="universe-section section-shell" id="universo">
             <div class="section-heading reveal">
                 <p class="eyebrow">BEM-VINDO A NEW YORK</p>
@@ -99,8 +93,8 @@
                     <a href="#albatroz" class="entry-link">
                         <span>01</span>
                         <div>
-                            <strong>Trilogia principal</strong>
-                            <small>Albatroz → Abutre → Harpia</small>
+                            <strong>Série principal</strong>
+                            <small>Albatroz → Abutre → Harpia → Corvo</small>
                         </div>
                         <b aria-hidden="true">→</b>
                     </a>
@@ -116,13 +110,20 @@
             </div>
         </section>
 
-        <!-- Livros -->
         <section class="books-section section-shell" id="livros">
             <div class="section-heading reveal">
                 <p class="eyebrow">CISNES DE NEW YORK</p>
                 <h2>Entre no universo.</h2>
-                <p>A ordem abaixo separa os volumes principais do prequel.</p>
+                <p>Explore os volumes principais e o prequel de Cisnes de New York.</p>
             </div>
+
+            <nav class="book-navigation" aria-label="Ir para um livro">
+                <a href="#albatroz">Albatroz</a>
+                <a href="#abutre">Abutre</a>
+                <a href="#harpia">Harpia</a>
+                <a href="#corvo">Corvo</a>
+                <a href="#juizes">Juízes <small>Prequel</small></a>
+            </nav>
 
             <div class="books-list">
                 <article class="book-card reveal" id="albatroz">
@@ -143,7 +144,6 @@
                         </div>
                     </div>
 
-                    <!-- Galeria: Albatroz -->
                     <div class="harpia-gallery" data-art-gallery data-gallery-name="Albatroz" aria-labelledby="albatrozGalleryTitle">
                         <div class="harpia-gallery-heading">
                             <div>
@@ -243,7 +243,6 @@
                         </div>
                     </div>
 
-                    <!-- Galeria: Abutre -->
                     <div class="harpia-gallery" data-art-gallery data-gallery-name="Abutre" aria-labelledby="abutreGalleryTitle">
                         <div class="harpia-gallery-heading">
                             <div>
@@ -327,7 +326,6 @@
                         </div>
                     </div>
 
-                    <!-- Galeria: Harpia -->
                     <div class="harpia-gallery" data-art-gallery data-gallery-name="Harpia" aria-labelledby="harpiaGalleryTitle">
                         <div class="harpia-gallery-heading">
                             <div>
@@ -435,7 +433,6 @@
                         <a href="https://www.amazon.com.br/JUÍZES-Mia-Salvani-ebook/dp/B0H8PHMFHF" target="_blank" rel="noopener noreferrer" class="book-link">Comprar na Amazon <span>↗</span></a>
                     </div>
 
-                    <!-- Galeria: Juízes -->
                     <div class="harpia-gallery" data-art-gallery data-gallery-name="Juízes" aria-labelledby="juizesGalleryTitle">
                         <div class="harpia-gallery-heading">
                             <div>
@@ -517,7 +514,6 @@
                     </div>
                 </article>
 
-                <!-- Corvo: lançamento, sinopse e galeria. -->
                 <article class="book-card corvo-card reveal" id="corvo">
                     <div class="book-cover-wrap">
                         <span class="book-index">04</span>
@@ -537,14 +533,13 @@
                         </div>
                     </div>
 
-                    <!-- Galeria de Corvo. -->
-                    <div class="harpia-gallery" data-art-gallery data-gallery-name="Corvo" aria-labelledby="corvoGalleryTitle">
+                    <div class="harpia-gallery corvo-gallery" data-art-gallery data-gallery-name="Corvo" aria-labelledby="corvoGalleryTitle">
                         <div class="harpia-gallery-heading">
                             <div>
                                 <span class="entry-label">ARTES DE CORVO</span>
-                                <h4 id="corvoGalleryTitle">Reid &amp; Lara.</h4>
+                                <h4 id="corvoGalleryTitle">Reid, Lara e Kade.</h4>
                             </div>
-                            <p>Explore as 12 artes oficiais do livro.</p>
+                            <p>Selecione uma das 19 artes para ampliar.</p>
                         </div>
                         <div class="harpia-art-grid">
                             <button class="harpia-art-card" type="button" data-art-item aria-label="Abrir arte 01 de Corvo — Lara Kerrigan">
@@ -595,6 +590,34 @@
                                 <img src="/static/images/corvo/reidlara9.webp" alt="Arte 12 de Corvo — Reid e Lara — parte 9" loading="lazy" decoding="async">
                                 <span>12</span>
                             </button>
+                            <button class="harpia-art-card" type="button" data-art-item data-art-full="/static/images/corvo/reidlara10.webp" aria-label="Abrir arte 13 de Corvo — Reid e Lara entre desenhos">
+                                <img src="/static/images/corvo/reidlara10-thumb.webp" alt="Arte 13 de Corvo — Reid e Lara entre desenhos" loading="lazy" decoding="async">
+                                <span>13</span>
+                            </button>
+                            <button class="harpia-art-card" type="button" data-art-item data-art-full="/static/images/corvo/reidlara11.webp" aria-label="Abrir arte 14 de Corvo — Reid e Lara no estádio">
+                                <img src="/static/images/corvo/reidlara11-thumb.webp" alt="Arte 14 de Corvo — Reid e Lara no estádio" loading="lazy" decoding="async">
+                                <span>14</span>
+                            </button>
+                            <button class="harpia-art-card" type="button" data-art-item data-art-full="/static/images/corvo/reidlara12.webp" aria-label="Abrir arte 15 de Corvo — Reid e Lara no balanço">
+                                <img src="/static/images/corvo/reidlara12-thumb.webp" alt="Arte 15 de Corvo — Reid e Lara no balanço" loading="lazy" decoding="async">
+                                <span>15</span>
+                            </button>
+                            <button class="harpia-art-card" type="button" data-art-item data-art-full="/static/images/corvo/reidlara13.webp" aria-label="Abrir arte 16 de Corvo — Reid e Lara no vestiário">
+                                <img src="/static/images/corvo/reidlara13-thumb.webp" alt="Arte 16 de Corvo — Reid e Lara no vestiário" loading="lazy" decoding="async">
+                                <span>16</span>
+                            </button>
+                            <button class="harpia-art-card" type="button" data-art-item data-art-full="/static/images/corvo/reidlara14.webp" aria-label="Abrir arte 17 de Corvo — Reid e Lara no cemitério">
+                                <img src="/static/images/corvo/reidlara14-thumb.webp" alt="Arte 17 de Corvo — Reid e Lara no cemitério" loading="lazy" decoding="async">
+                                <span>17</span>
+                            </button>
+                            <button class="harpia-art-card" type="button" data-art-item data-art-full="/static/images/corvo/reidlara15.webp" aria-label="Abrir arte 18 de Corvo — Reid e Lara à beira da piscina">
+                                <img src="/static/images/corvo/reidlara15-thumb.webp" alt="Arte 18 de Corvo — Reid e Lara à beira da piscina" loading="lazy" decoding="async">
+                                <span>18</span>
+                            </button>
+                            <button class="harpia-art-card" type="button" data-art-item data-art-full="/static/images/corvo/reid-kade-lara.webp" aria-label="Abrir arte 19 de Corvo — Reid, Kade e Lara na caminhonete">
+                                <img src="/static/images/corvo/reid-kade-lara-thumb.webp" alt="Arte 19 de Corvo — Reid, Kade e Lara na caminhonete" loading="lazy" decoding="async">
+                                <span>19</span>
+                            </button>
                         </div>
                     </div>
                 </article>
@@ -602,7 +625,6 @@
         </section>
 
 
-        <!-- Relações -->
         <section class="relations-section section-shell" id="relacoes">
             <div class="section-heading reveal">
                 <p class="eyebrow">QUEM SE METEU COM QUEM?</p>
@@ -612,12 +634,14 @@
 
             <div class="relations-layout reveal">
                 <div class="relations-reference">
-                    <img src="/static/images/relacoes-cisnes.png" alt="Quadro de relações dos personagens de Cisnes de New York" loading="lazy" decoding="async">
+                    <picture>
+                        <source srcset="/static/images/relacoes-cisnes.webp" type="image/webp">
+                        <img src="/static/images/relacoes-cisnes.png" width="1080" height="1080" alt="Quadro de relações dos personagens de Cisnes de New York" loading="lazy" decoding="async">
+                    </picture>
                     <span>Referência das relações</span>
                 </div>
 
                 <div class="relations-panel">
-                    <!-- Personagens -->
                     <div class="character-grid" id="characterGrid">
                         <button type="button" data-character="declan">Declan St Clair</button>
                         <button type="button" data-character="killian">Killian Belrose</button>
@@ -649,7 +673,6 @@
         </section>
 
 
-        <!-- Jojômetro -->
         <section class="jojometro-section section-shell" id="jojometro">
             <div class="section-heading reveal">
                 <p class="eyebrow">A UNIDADE OFICIAL DE ALTURA</p>
@@ -661,10 +684,10 @@
                 <div class="jojometro-controls">
                     <label for="jojometroAltura">Sua altura</label>
                     <div class="jojometro-input-row">
-                        <input id="jojometroAltura" type="text" inputmode="decimal" placeholder="Ex.: 1,78 ou 178" maxlength="6" autocomplete="off">
+                        <input id="jojometroAltura" type="text" inputmode="decimal" placeholder="Ex.: 1,78 ou 178" maxlength="6" autocomplete="off" aria-describedby="jojometroHelp">
                         <button class="btn btn-primary" id="jojometroCalcular" type="button">Calcular</button>
                     </div>
-                    <p class="jojometro-help">Pode escrever em metros ou centímetros.</p>
+                    <p class="jojometro-help" id="jojometroHelp">Pode escrever em metros ou centímetros.</p>
                     <div class="jojometro-result" id="jojometroResultado" aria-live="polite">
                         <strong>Digite sua altura para descobrir.</strong>
                         <span>A ciência precisa dessa informação.</span>
@@ -711,7 +734,6 @@
                 </div>
         </section>
 
-        <!-- Marielei -->
         <section class="marielizador-section section-shell" id="marielizador">
             <div class="section-heading reveal">
                 <p class="eyebrow">CIÊNCIA DE PROCEDÊNCIA DUVIDOSA</p>
@@ -722,10 +744,10 @@
                 <div class="marielizador-controls">
                     <label for="marielNome">Seu nome</label>
                     <div class="marielizador-input-row">
-                        <input id="marielNome" type="text" placeholder="Ex.: Mia Salvani" maxlength="80" autocomplete="name">
+                        <input id="marielNome" type="text" placeholder="Ex.: Mia Salvani" maxlength="80" autocomplete="name" aria-describedby="marielHelp">
                         <button class="btn btn-primary" id="marielizar" type="button">Marielei</button>
                     </div>
-                    <p class="marielizador-help">Cada clique pode sortear uma Mariel diferente.</p>
+                    <p class="marielizador-help" id="marielHelp">Cada clique pode sortear uma Mariel diferente.</p>
                 </div>
                 <div class="marielizador-result" id="marielResultado" aria-live="polite">
                     <span class="marielizador-kicker">SEU RESULTADO</span>
@@ -739,7 +761,6 @@
             </div>
         </section>
 
-        <!-- Sobre a autora -->
         <section class="about-section section-shell" id="sobre">
             <div class="section-heading">
                 <p class="eyebrow">QUEM CRIOU ESSE CAOS?</p>
@@ -748,7 +769,7 @@
 
             <div class="about-author">
                 <div class="about-author-photo">
-                    <img src="/static/images/foto-nova.png" alt="Retrato de Mia Salvani, autora de Cisnes de New York" loading="lazy" decoding="async">
+                    <img src="/static/images/foto-nova.png" width="1080" height="1350" alt="Retrato de Mia Salvani, autora de Cisnes de New York" loading="lazy" decoding="async">
                 </div>
                 <div class="about-author-copy">
                     <h3>Mia Salvani</h3>
@@ -759,7 +780,6 @@
             </div>
         </section>
 
-        <!-- Equipe -->
         <section class="team-section section-shell" id="equipe">
             <div class="section-heading reveal">
                 <p class="eyebrow">BASTIDORES</p>
@@ -796,25 +816,24 @@
     </main>
 
     <footer>
-        <p>© 2026 Mia Salvani & Equipe. Todos os direitos reservados.</p>
-        
-        <button id="summonGengar" type="button" class="footer-secret" title="Não aperte.">◉</button>
+        <p>© 2026 Mia Salvani &amp; Equipe. Todos os direitos reservados.</p>
+        <a href="#inicio" class="footer-top">Voltar ao início <span aria-hidden="true">↑</span></a>
+        <button id="summonGengar" type="button" class="footer-secret" aria-label="Invocar o Gengar" title="Não aperte.">◉</button>
     </footer>
 
     <button id="goodMorningGengar" type="button" class="gengar-good-morning">Peça bom dia para o Gengar</button>
 
-    <!-- Lightbox das galerias -->
-    <div class="art-lightbox" id="artLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visualizador das artes dos livros">
-        <button class="art-lightbox-close" id="artLightboxClose" type="button" aria-label="Fechar galeria">×</button>
+    <dialog class="art-lightbox" id="artLightbox" aria-label="Visualizador das artes dos livros">
+        <button class="art-lightbox-close" id="artLightboxClose" type="button" aria-label="Fechar galeria" autofocus>×</button>
         <button class="art-lightbox-nav art-lightbox-prev" id="artLightboxPrev" type="button" aria-label="Arte anterior">←</button>
         <figure class="art-lightbox-figure">
-            <img id="artLightboxImage" src="" alt="">
+            <img id="artLightboxImage" alt="" decoding="async">
             <figcaption>
                 <span id="artLightboxCaption"></span>
                 <small id="artLightboxCounter"></small>
             </figcaption>
         </figure>
         <button class="art-lightbox-nav art-lightbox-next" id="artLightboxNext" type="button" aria-label="Próxima arte">→</button>
-    </div>
+    </dialog>
 </body>
 </html>

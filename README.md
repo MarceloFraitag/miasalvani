@@ -2,13 +2,13 @@
 
 Site da escritora Mia Salvani, dedicado à série *Cisnes de New York*. Reúne os livros, galerias, personagens e algumas brincadeiras para as leitoras.
 
-**Versão atual:** 6.4
+**Revisão da interface:** 6.4.2
 
 ## Conteúdo
 
 - **Livros:** Albatroz, Abutre, Harpia, Juízes (prequel) e Corvo, com capas, sinopses e links de compra.
 - **Spotify:** playlists de Albatroz, Abutre, Harpia e Corvo, acessíveis pelos cards dos livros.
-- **Galerias:** artes dos livros e dos personagens, com visualização ampliada.
+- **Galerias:** artes dos livros e dos personagens, com ampliação, navegação por setas e fechamento por Escape. Corvo reúne 19 ilustrações.
 - **Relações:** painel de conexões entre personagens.
 - **Jojômetro:** compara a altura da leitora com a Jojinha (1,50 m) e um dos cinco meninos. Usa as silhuetas do projeto e as artes oficiais da Mia na seleção.
 - **Marielei:** brincadeira com variações de nomes.
@@ -70,7 +70,9 @@ Abra `http://127.0.0.1:8000`.
 
 O contador usa o caminho definido em `GENGAR_DB_PATH`. Em produção, configure esse caminho em armazenamento persistente. **Não substitua o banco de produção pelo banco local.**
 
-Antes de publicar, teste o menu, as galerias, os links, o modo Gengar e o Jojômetro no computador e no celular. Atualize o parâmetro `?v=` do CSS e do JavaScript quando alterar esses arquivos.
+Antes de publicar, rode `git diff --check` e teste o menu, as galerias, os links, o modo Gengar e o Jojômetro no computador e no celular. Atualize o parâmetro `?v=` do CSS e do JavaScript quando alterar esses arquivos.
+
+O domínio do site é `miasalvani.com.br`. Preserve o `CNAME` e as configurações de publicação. Ao atualizar galerias, confira se a imagem já aparece no site e mantenha os ZIPs de origem e os materiais editoriais sem autorização fora do repositório. As novas artes de Corvo usam miniaturas WebP na grade e arquivos maiores no visualizador.
 
 ## Histórico resumido
 
@@ -83,5 +85,6 @@ Antes de publicar, teste o menu, as galerias, os links, o modo Gengar e o Jojôm
 | V6.2 | Seleção dos meninos e comparação de alturas |
 | V6.3–V6.3.2 | Terceira silhueta, escala da régua e correções de proporção |
 | V6.4 | Revisão de documentação e comentários, sem mudanças de interface |
+| V6.4.1–V6.4.2 | Sete novas artes de Corvo, atalhos do catálogo, visualizador acessível e ajustes no Jojômetro para telas estreitas |
 
 Corvo foi lançado em 27 de outubro de 2026.

@@ -9,7 +9,6 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
-# Pastas do projeto.
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = Path(os.getenv("GENGAR_DB_PATH", BASE_DIR / "data" / "gengar.db"))
 DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -28,7 +27,6 @@ class Livro(BaseModel):
     capa_url: str
 
 
-# Livros exibidos pela API.
 CATALOGO_LIVROS = [
     {"id": 1, "titulo": "Albatroz", "ordem": "Cisnes de New York — Livro 1", "premissa": "O início do dark romance que apresenta o universo dos Cisnes de New York.", "capa_url": "/static/images/capas/albatroz.jpg"},
     {"id": 2, "titulo": "Abutre", "ordem": "Cisnes de New York — Livro 2", "premissa": "A continuação da série aprofunda relações perigosas, rivalidades e obsessões.", "capa_url": "/static/images/capas/abutre.jpg"},

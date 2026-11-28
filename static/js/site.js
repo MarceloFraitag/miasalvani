@@ -20,7 +20,6 @@ const gengarMessages = [
 let progressFrame = null;
 let gengarToastTimer = null;
 
-// Barra de progresso da leitura.
 function updateProgress() {
     if (!progressBar) return;
 
@@ -33,12 +32,12 @@ function requestProgressUpdate() {
     if (progressFrame) return;
 
     progressFrame = window.requestAnimationFrame(() => {
+        updateActiveNavigation();
         updateProgress();
         progressFrame = null;
     });
 }
 
-// Menu mobile.
 function setMenuState(isOpen) {
     if (!navLinks || !menuToggle) return;
 
@@ -113,7 +112,7 @@ function personalMessage(clicks) {
     return milestones[clicks] || gengarMessages[Math.floor(Math.random() * gengarMessages.length)];
 }
 
-// Reinicia o timer se o toast já estiver aberto.
+// Cancela o aviso anterior para que ele não feche a nova mensagem.
 function showGengarToast(content, angry = false, duration = 5200) {
     if (!gengarToast) return;
 
@@ -127,7 +126,6 @@ function showGengarToast(content, angry = false, duration = 5200) {
     }, duration);
 }
 
-// Carrega o contador global.
 async function loadGengarCount() {
     if (!gengarGlobalCount) return;
 
@@ -174,55 +172,46 @@ async function catchGengar() {
     `);
 }
 
-// Anima a entrada das seções.
 function setupRevealAnimations() {
-    const elements = document.querySelectorAll('.reveal');
-
-    if (!('IntersectionObserver' in window)) {
-        elements.forEach((element) => element.classList.add('is-visible'));
-        return;
-    }
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
+            entry.target.classList.remove('is-pending');
             observer.unobserve(entry.target);
         });
-    }, { threshold: 0.12 });
+    });
 
-    elements.forEach((element) => observer.observe(element));
+    document.querySelectorAll('.reveal').forEach((element) => {
+        if (element.getBoundingClientRect().top < window.innerHeight) return;
+        element.classList.add('is-pending');
+        observer.observe(element);
+    });
 }
 
-// Destaca no menu a seção atual.
-function setupActiveNavigation() {
-    if (!('IntersectionObserver' in window)) return;
+const navSections = [...document.querySelectorAll('[data-nav-section]')].map((link) => ({
+    link,
+    section: document.getElementById(link.dataset.navSection),
+})).filter(({ section }) => section);
+let activeNavLink;
 
-    const links = [...document.querySelectorAll('[data-nav-section]')];
-    const sections = links
-        .map((link) => document.getElementById(link.dataset.navSection))
-        .filter(Boolean);
+function updateActiveNavigation() {
+    const readingLine = Math.min(110, window.innerHeight / 2);
+    const current = navSections.find(({ section }) => {
+        const { top, bottom } = section.getBoundingClientRect();
+        return top <= readingLine && bottom > readingLine;
+    })?.link;
+    if (current === activeNavLink) return;
 
-    const observer = new IntersectionObserver((entries) => {
-        const visible = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (!visible) return;
-
-        links.forEach((link) => {
-            const isActive = link.dataset.navSection === visible.target.id;
-            link.classList.toggle('is-active', isActive);
-            if (isActive) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
-        });
-    }, { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.1, 0.35] });
-
-    sections.forEach((section) => observer.observe(section));
+    activeNavLink?.classList.remove('is-active');
+    activeNavLink?.removeAttribute('aria-current');
+    current?.classList.add('is-active');
+    current?.setAttribute('aria-current', 'location');
+    activeNavLink = current;
 }
 
 // Relações dos Cisnes.
-// Pares e tipos usados no mapa.
 const cisneNames = {
     declan: 'Declan St Clair', killian: 'Killian Belrose', dex: 'Dex Belrose', reid: 'Reid Montgomery', chuck: 'Chuck Ashford',
     charlotte: 'Charlotte Sparks', melissa: 'Melissa Jang', olivia: 'Olivia Cornélia Valmont', lara: 'Lara Kerrigan', zuri: 'Zuri Mayosi Mcfarland'
@@ -363,12 +352,18 @@ window.addEventListener('scroll', requestProgressUpdate, { passive: true });
 window.addEventListener('resize', requestProgressUpdate, { passive: true });
 
 menuToggle?.addEventListener('click', toggleMenu);
+window.matchMedia('(max-width: 800px)').addEventListener('change', (event) => {
+    if (!event.matches) closeMenu();
+});
 gengar?.addEventListener('click', catchGengar);
 summonGengar?.addEventListener('click', showGengar);
 goodMorningGengar?.addEventListener('click', triggerGengarTakeover);
 
 document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
+    if (event.key === 'Escape' && navLinks?.classList.contains('is-open')) {
+        closeMenu();
+        menuToggle?.focus();
+    }
 });
 
 document.addEventListener('click', (event) => {
@@ -380,13 +375,12 @@ document.addEventListener('click', (event) => {
 // Primeira aparição após 9 s.
 window.setTimeout(showGengar, 9000);
 
-// Depois disso, tenta reaparecer a cada 28 s.
 window.setInterval(() => {
     if (gengar && !gengar.classList.contains('is-visible')) showGengar();
 }, 28000);
 
 setupRevealAnimations();
-setupActiveNavigation();
+updateActiveNavigation();
 updateProgress();
 loadGengarCount();
 
@@ -405,41 +399,37 @@ let activeGalleryArts = [];
 let currentArtIndex = 0;
 let lastGalleryTrigger = null;
 
-// Atualiza a arte aberta, legenda e contador.
 function renderGalleryArt(index) {
     if (!activeGalleryArts.length || !artLightboxImage) return;
 
     currentArtIndex = (index + activeGalleryArts.length) % activeGalleryArts.length;
-    const thumbnail = activeGalleryArts[currentArtIndex].querySelector('img');
+    const art = activeGalleryArts[currentArtIndex];
+    const thumbnail = art.querySelector('img');
     if (!thumbnail) return;
 
-    artLightboxImage.src = thumbnail.src;
+    artLightboxImage.src = art.dataset.artFull || thumbnail.src;
     artLightboxImage.alt = thumbnail.alt;
     if (artLightboxCaption) artLightboxCaption.textContent = thumbnail.alt;
     if (artLightboxCounter) artLightboxCounter.textContent = `${currentArtIndex + 1} / ${activeGalleryArts.length}`;
 }
 
-// Abre o lightbox da galeria selecionada.
 function openArtLightbox(index, trigger, galleryName) {
     if (!artLightbox) return;
 
     lastGalleryTrigger = trigger || null;
     artLightbox.setAttribute('aria-label', `Visualizador das artes de ${galleryName}`);
     renderGalleryArt(index);
-    artLightbox.classList.add('is-open');
-    artLightbox.setAttribute('aria-hidden', 'false');
+    artLightbox.showModal();
     document.body.classList.add('lightbox-open');
-    artLightboxClose?.focus();
 }
 
 function closeArtLightbox() {
-    if (!artLightbox) return;
+    if (!artLightbox?.open) return;
 
-    artLightbox.classList.remove('is-open');
-    artLightbox.setAttribute('aria-hidden', 'true');
+    artLightbox.close();
     document.body.classList.remove('lightbox-open');
     artLightboxImage?.removeAttribute('src');
-    lastGalleryTrigger?.focus();
+    lastGalleryTrigger?.focus({ preventScroll: true });
 }
 
 // Cada livro mantém sua própria lista de artes.
@@ -458,17 +448,31 @@ artGalleries.forEach((gallery) => {
 artLightboxClose?.addEventListener('click', closeArtLightbox);
 artLightboxPrev?.addEventListener('click', () => renderGalleryArt(currentArtIndex - 1));
 artLightboxNext?.addEventListener('click', () => renderGalleryArt(currentArtIndex + 1));
+artLightbox?.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeArtLightbox();
+});
 
 artLightbox?.addEventListener('click', (event) => {
     if (event.target === artLightbox) closeArtLightbox();
 });
 
 document.addEventListener('keydown', (event) => {
-    if (!artLightbox?.classList.contains('is-open')) return;
+    if (!artLightbox?.open) return;
 
-    if (event.key === 'Escape') closeArtLightbox();
     if (event.key === 'ArrowLeft') renderGalleryArt(currentArtIndex - 1);
     if (event.key === 'ArrowRight') renderGalleryArt(currentArtIndex + 1);
+    if (event.key === 'Tab') {
+        const first = artLightboxClose;
+        const last = artLightboxNext;
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+        }
+    }
 });
 
 
@@ -481,6 +485,9 @@ const jojometroPerson = document.querySelector('#jojometroPessoa');
 const jojometroReader = document.querySelector('.jojometro-reader');
 const jojometroHeightLabel = document.querySelector('#jojometroAlturaLabel');
 const jojometroIndex = document.querySelector('#jojometroIndice');
+const jojometroCompartilhar = document.querySelector('#jojometroCompartilhar');
+const jojometroCopiar = document.querySelector('#jojometroCopiar');
+let ultimoResultadoJojometro = '';
 
 function parseJojometroHeight(value) {
     const clean = String(value).trim().replace(',', '.').replace(/[^0-9.]/g, '');
@@ -525,6 +532,14 @@ function calculateJojinhas() {
     if (jojometroReader) jojometroReader.style.setProperty('--reader-height', `${visualPercent}%`);
     if (jojometroHeightLabel) jojometroHeightLabel.textContent = `${cm} cm`;
     if (jojometroIndex) jojometroIndex.textContent = `${ratio.toFixed(2).replace('.', ',')} Jojinhas`;
+
+    const indice = ratio.toFixed(2).replace('.', ',');
+    if (cm === 150) ultimoResultadoJojometro = 'Eu tenho exatamente 1 Jojinha de altura 😂';
+    else if (cm < 150) ultimoResultadoJojometro = `Eu tenho ${indice} Jojinhas de altura 😂`;
+    else if (rest === 0) ultimoResultadoJojometro = `Eu tenho exatamente ${full} Jojinhas de altura 😂`;
+    else ultimoResultadoJojometro = `Eu tenho ${full} ${full === 1 ? 'Jojinha' : 'Jojinhas'} + ${rest} cm de altura 😂 Isso equivale a ${indice} Jojinhas.`;
+    if (jojometroCompartilhar) jojometroCompartilhar.disabled = false;
+    if (jojometroCopiar) jojometroCopiar.disabled = false;
 }
 jojometroButton?.addEventListener('click', calculateJojinhas);
 jojometroInput?.addEventListener('keydown', (event) => { if (event.key === 'Enter') calculateJojinhas(); });
@@ -572,31 +587,6 @@ async function copiarTexto(texto, botao) {
     setTimeout(() => { botao.textContent = original; }, 1400);
 }
 
-let ultimoResultadoJojometro = '';
-const jojometroCompartilhar = document.querySelector('#jojometroCompartilhar');
-const jojometroCopiar = document.querySelector('#jojometroCopiar');
-
-// Complementa o cálculo existente com o texto usado nos botões de compartilhar.
-const calcularJojinhasOriginal = calculateJojinhas;
-calculateJojinhas = function () {
-    calcularJojinhasOriginal();
-    const cm = parseJojometroHeight(jojometroInput?.value);
-    if (!cm || cm < 50 || cm > 300) return;
-    const inteiro = Math.floor(cm / 150);
-    const resto = cm % 150;
-    const indice = (cm / 150).toFixed(2).replace('.', ',');
-    if (cm === 150) ultimoResultadoJojometro = 'Eu tenho exatamente 1 Jojinha de altura 😂';
-    else if (cm < 150) ultimoResultadoJojometro = `Eu tenho ${indice} Jojinhas de altura 😂`;
-    else if (resto === 0) ultimoResultadoJojometro = `Eu tenho exatamente ${inteiro} Jojinhas de altura 😂`;
-    else ultimoResultadoJojometro = `Eu tenho ${inteiro} ${inteiro === 1 ? 'Jojinha' : 'Jojinhas'} + ${resto} cm de altura 😂 Isso equivale a ${indice} Jojinhas.`;
-    if (jojometroCompartilhar) jojometroCompartilhar.disabled = false;
-    if (jojometroCopiar) jojometroCopiar.disabled = false;
-};
-// Os listeners antigos apontam para a função anterior; estes garantem a atualização do compartilhamento.
-const jojoimetroRefresh = () => calculateJojinhas();
-jojometroButton?.addEventListener('click', jojoimetroRefresh);
-jojometroInput?.addEventListener('keydown', e => { if (e.key === 'Enter') jojoimetroRefresh(); });
-jojometroInput?.addEventListener('input', () => { jojoimetroRefresh(); });
 jojometroCompartilhar?.addEventListener('click', () => compartilharOuCopiar(ultimoResultadoJojometro, 'Meu resultado no Jojômetro', jojometroCompartilhar));
 jojometroCopiar?.addEventListener('click', () => copiarTexto(ultimoResultadoJojometro, jojometroCopiar));
 
@@ -684,10 +674,8 @@ document.querySelectorAll('[data-boy]').forEach(button => {
     });
 });
 
-// Mostra o personagem selecionado antes do primeiro cálculo.
 updateBoyComparison(parseJojometroHeight(jojometroInput?.value));
 
-// Usa a altura preenchida, se válida.
 if (jojometroInput?.value && parseJojometroHeight(jojometroInput.value) >= 50 && parseJojometroHeight(jojometroInput.value) <= 300) {
     calculateJojinhas();
 } else {
