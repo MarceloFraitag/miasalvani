@@ -383,10 +383,11 @@ function renderGalleryArt(index) {
     if (!activeGalleryArts.length || !artLightboxImage) return;
 
     currentArtIndex = (index + activeGalleryArts.length) % activeGalleryArts.length;
-    const thumbnail = activeGalleryArts[currentArtIndex].querySelector('img');
+    const art = activeGalleryArts[currentArtIndex];
+    const thumbnail = art.querySelector('img');
     if (!thumbnail) return;
 
-    artLightboxImage.src = thumbnail.src;
+    artLightboxImage.src = art.dataset.artFull || thumbnail.src;
     artLightboxImage.alt = thumbnail.alt;
     if (artLightboxCaption) artLightboxCaption.textContent = thumbnail.alt;
     if (artLightboxCounter) artLightboxCounter.textContent = `${currentArtIndex + 1} / ${activeGalleryArts.length}`;

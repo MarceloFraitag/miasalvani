@@ -1501,6 +1501,15 @@ html {
     transition: transform .35s ease, filter .35s ease;
 }
 
+.corvo-gallery .harpia-art-card img {
+    object-fit: contain;
+}
+
+.corvo-gallery .harpia-art-card:hover img,
+.corvo-gallery .harpia-art-card:focus-visible img {
+    transform: none;
+}
+
 .harpia-art-card span {
     position: absolute;
     right: 8px;
