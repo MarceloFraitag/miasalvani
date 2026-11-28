@@ -8,7 +8,7 @@ Site da escritora Mia Salvani, dedicado à série *Cisnes de New York*. Reúne o
 
 - **Livros:** Albatroz, Abutre, Harpia, Juízes (prequel) e Corvo, com capas, sinopses e links de compra.
 - **Spotify:** playlists de Albatroz, Abutre, Harpia e Corvo, acessíveis pelos cards dos livros.
-- **Galerias:** artes dos livros e dos personagens, com ampliação, navegação por setas e fechamento por Escape. Corvo reúne 19 ilustrações.
+- **Galerias:** artes dos livros e dos personagens, com ampliação, navegação por setas e fechamento por Escape. Corvo reúne 20 ilustrações.
 - **Relações:** painel de conexões entre personagens.
 - **Jojômetro:** compara a altura da leitora com a Jojinha (1,50 m) e um dos cinco meninos. Usa as silhuetas do projeto e as artes oficiais da Mia na seleção.
 - **Marielei:** brincadeira com variações de nomes.
